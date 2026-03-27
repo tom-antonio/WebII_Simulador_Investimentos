@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Simulador de Investimentos</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    </head>
+
+    <body>
+        <main class="container">
+            <h1>Simulador de Investimentos</h1>
+            <section id="formulario">
+                <form method="POST">
+                    Digite o valor do Capital Inicial (R$): <input type="number" name="inicial" step="0.1">
+                    <p></p>
+                    Digite o valor da Taxa de Juros Mensal (%): <input type="number" name="juros" step="0.1">
+                    <p></p>
+                    Digite o Tempo de Investimento em meses: <input type="number" name="meses" step="1">
+                    <p></p>   
+                    <button type="submit" id="botoes">Calcular</button>                                      
+                </form>
+            </section>
+            
+            {% if montante is not none %}
+                <p><strong>Capital Inicial: R$ {{ inicial }}</strong></p>
+                <p><strong>Juros Acumulados: R$ {{ juros }}</strong></p>
+                <p><strong>Montante Final: R$ {{ montante }}</strong></p>
+            {% endif %}
+
+            {% if erro %}
+                <p style="color: red;">{{ erro }}</p>
+            {% endif %}
+
+        </main>
+    </body>
+</html>
