@@ -15,21 +15,24 @@
                     Digite o valor da Taxa de Juros Mensal (%): <input type="number" name="juros" step="0.1">
                     <p></p>
                     Digite o Tempo de Investimento em meses: <input type="number" name="meses" step="1">
-                    <p></p>   
-                    <button type="submit" id="botoes">Calcular</button>                                      
+                    <p></p>
+                    <div style="display: flex; gap: 10px;"> 
+                        <button type="submit" name="acao" value="simples" id="botoes">Calcular Juros Simples</button>
+                        <button type="submit" name="acao" value="composto" id="botoes">Calcular Juros Compostos</button>    
+                    </div>                                
                 </form>
             </section>
             
             {% if montante is not none %}
                 <p><strong>Capital Inicial: R$ {{ inicial }}</strong></p>
-                <p><strong>Juros Acumulados: R$ {{ juros }}</strong></p>
+                <p><strong>Juros Acumulados: R$ {{ juros_calc }}</strong></p>
                 <p><strong>Montante Final: R$ {{ montante }}</strong></p>
             {% endif %}
 
             {% if erro %}
                 <p style="color: red;">{{ erro }}</p>
             {% endif %}
-
+                    
         </main>
     </body>
 </html>
